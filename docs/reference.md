@@ -30,8 +30,6 @@ Assayer's toolbar button (the hammer in the token controls, GM only) opens **Mon
 
 **Fit new monsters as they arrive** (Configure Settings, off by default) fits a new or imported NPC's ready features straight away.
 
-**From Farrier.** Monster check is Farrier folded into Assayer (0.9.0). Every monster Farrier fitted is read as before and can be taken back. The first time a GM loads the world, Farrier's last run and its Fit new monsters setting move over, once. Then turn Farrier off in Manage Modules; while it is still on, a notice says so.
-
 ## Motion
 
 The console moves a little, and only when something new happens:

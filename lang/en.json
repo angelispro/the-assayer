@@ -39,7 +39,6 @@
   "ASSAYER.Trusted.Intro": "Tick each compendium whose spells you trust as they are. A spell made from a ticked compendium, or with no source of its own and the name of one of its spells, counts as compliant and is not compared with the SRD. CPR's automation is still used first when CPR has it. Run Audit again after changing this.",
   "ASSAYER.Trusted.Built": "already a source",
   "ASSAYER.Trusted.Save": "Save",
-
   "ASSAYER.Fix.Name": "Fix All",
   "ASSAYER.Fix.Ready": "Repair everything Fix All can",
   "ASSAYER.Fix.NoAudit": "Run an audit first: Fix All repairs what the audit finds.",
@@ -69,13 +68,11 @@
   "ASSAYER.Revert.Unmarked.one": "{n} document was left as it is, because it does not carry that run's mark: {names}.",
   "ASSAYER.Revert.Unmarked.other": "{n} documents were left as they are, because they do not carry that run's mark: {names}.",
   "ASSAYER.Revert.LeftAloneMore": "{n} more, listed in the browser console",
-
   "ASSAYER.Foot.ready": "Fix All will {parts}, on {actors}. A snapshot is saved first.",
   "ASSAYER.Foot.retry": "The last run did not reach {repairs} on {actors}. Fix All repairs them.",
   "ASSAYER.Foot.nothing": "Nothing to fix.",
   "ASSAYER.Foot.apiChanged": "Fix All is off while CPR's API is unrecognised.",
   "ASSAYER.Foot.liveElsewhere": "Another GM is running Fix All; Fix All and Revert are off until it finishes.",
-
   "ASSAYER.Error.cpr-api-changed": "Fix All is off: Cauldron of Plentiful Resources (CPR) is active but its API changed. Nothing was changed.",
   "ASSAYER.Error.no-run": "There is no Fix All to revert.",
   "ASSAYER.Error.gm-only": "Only a Gamemaster can run Fix All or Revert.",
@@ -92,7 +89,6 @@
   "ASSAYER.Error.fix-missing": "Fix All is off: part of Assayer did not load. Launch the world again (a reload is not enough after this update). Nothing was changed.",
   "ASSAYER.Error.apply-missing": "Revert is off: part of Assayer did not load. Launch the world again (a reload is not enough after this update). Nothing was changed.",
   "ASSAYER.Error.run-moved": "Take back stopped: the last run changed since you opened this card (it was already taken back, or another Fix All ran). Nothing was changed. Open the card again.",
-
   "ASSAYER.Status.flagged": "Flagged",
   "ASSAYER.Status.fixable": "Fixable",
   "ASSAYER.Status.compliant": "Compliant",
@@ -102,7 +98,6 @@
   "ASSAYER.Why.compliant": "Every spell, save DC, attack bonus and caster level checks out. Nothing to do.",
   "ASSAYER.Was": "was {n}",
   "ASSAYER.Unchanged": "unchanged",
-
   "ASSAYER.Verdict.cpr-current": "CPR current",
   "ASSAYER.Verdict.cpr-stale": "CPR stale",
   "ASSAYER.Verdict.automation-available": "automation available",
@@ -111,7 +106,6 @@
   "ASSAYER.Verdict.srd-drifted": "SRD drifted",
   "ASSAYER.Verdict.no-source": "no trusted source",
   "ASSAYER.Verdict.unclassified": "unclassified",
-
   "ASSAYER.Count.Spell.one": "{n} spell",
   "ASSAYER.Count.Spell.other": "{n} spells",
   "ASSAYER.Count.Feature.one": "{n} feature",
@@ -152,7 +146,6 @@
   "ASSAYER.Count.ListedSpell.other": "{n} listed spells",
   "ASSAYER.Count.Change.one": "{n} change",
   "ASSAYER.Count.Change.other": "{n} changes",
-
   "ASSAYER.Part.Repair.one": "rewrite {n} spell",
   "ASSAYER.Part.Repair.other": "rewrite {n} spells",
   "ASSAYER.Part.Add.one": "add {n} listed spell",
@@ -175,7 +168,6 @@
   "ASSAYER.Did.Use.other": "corrected {n} daily limits",
   "ASSAYER.Did.Slot.one": "corrected the spell slots or caster level of {n} NPC",
   "ASSAYER.Did.Slot.other": "corrected the spell slots or caster level of {n} NPCs",
-
   "ASSAYER.Notice.cpr-api-changed": "Cauldron of Plentiful Resources (CPR) is active but its API changed: audit only, Fix All is off",
   "ASSAYER.NoticeText.cpr-api-changed": "A CPR function Assayer relies on is missing. Nothing is written until Assayer is updated to match.",
   "ASSAYER.Notice.cpr-inactive": "Cauldron of Plentiful Resources (CPR) is not active: everything but CPR rewrites is still checked and fixed",
@@ -190,7 +182,6 @@
   "ASSAYER.NoticeText.locked-packs": "{list}. Unlock one and audit again to include it.",
   "ASSAYER.Notice.unreadable-packs": "{packs} could not be read",
   "ASSAYER.NoticeText.unreadable-packs": "Skipped: {list}. The browser console says why.",
-
   "ASSAYER.Strip.now": "Now",
   "ASSAYER.Strip.nowWhen": "{time} audit",
   "ASSAYER.Strip.after": "After Fix All",
@@ -206,7 +197,6 @@
   "ASSAYER.Strip.nowCompliant": "{n} now compliant",
   "ASSAYER.Strip.aria": "Now: {flagged} flagged, {fixable} fixable, {compliant} compliant. After Fix All, if every repair lands: {flagged} still flagged, {after} compliant.",
   "ASSAYER.Strip.runAria": "Before the run: {flagged} flagged, {fixable} fixable, {compliant} compliant. After it: {afterFlagged} flagged, {afterFixable} fixable, {afterCompliant} compliant.",
-
   "ASSAYER.Run.title": "Last run",
   "ASSAYER.Run.stamp": "Fixed",
   "ASSAYER.Run.cpr": "rewritten through CPR",
@@ -219,7 +209,6 @@
   "ASSAYER.Run.earlier": "After it, Revert last run can also undo {runs}, newest first.",
   "ASSAYER.Run.noop": "A later Fix All, {at}, changed nothing.",
   "ASSAYER.Run.noopSkipped": "A later Fix All, {at}, changed nothing: {repairs} could not be made.",
-
   "ASSAYER.NeedsYou": "What needs you",
   "ASSAYER.NeedsYouHint": "{actors}, by reason. Click a name to open its sheet.",
   "ASSAYER.GroupOn": "on {actors}",
@@ -237,7 +226,6 @@
   "ASSAYER.More.note": "{spells} on {actors}. Informational; nothing changes.",
   "ASSAYER.More.noteActors": "{actors}. Informational; nothing changes.",
   "ASSAYER.DcTag": "DC",
-
   "ASSAYER.Preview.Open": "See what changes",
   "ASSAYER.Preview.SeeList": "See the list",
   "ASSAYER.Preview.Back": "Back to the summary",
@@ -275,7 +263,6 @@
   "ASSAYER.Preview.DcBonusCleared": "DC bonus cleared",
   "ASSAYER.Preview.AttackBonus": "attack bonus {bonus}",
   "ASSAYER.Preview.AttackBonusCleared": "attack bonus cleared",
-
   "ASSAYER.Reason.no-source": "No CPR or SRD version of {detail}",
   "ASSAYER.Reason.unclassified": "Could not classify {detail}: CPR had no answer for it. Check that CPR, midi-qol and the module its automation came from (such as Gambit's Premades) are on and up to date, then run Audit again.",
   "ASSAYER.Reason.level-differs": "{detail} is stored at a different level than its source",
@@ -301,7 +288,6 @@
   "ASSAYER.Reason.dc-kept": "Its GM keeps this save DC, so it was not checked",
   "ASSAYER.Reason.edition-mismatch": "{detail} is from the other edition",
   "ASSAYER.Reason.unknown": "Unrecognised finding: {code}",
-
   "ASSAYER.Group.no-source": "No CPR or SRD version of the spell",
   "ASSAYER.Group.unclassified": "Spells that could not be classified",
   "ASSAYER.Group.level-differs": "Spells stored at a different level than their source",
@@ -327,7 +313,6 @@
   "ASSAYER.Group.dc-kept": "Save DC kept as it is",
   "ASSAYER.Group.edition-mismatch": "Spells from the other edition",
   "ASSAYER.Group.unknown": "Unrecognised finding: {code}",
-
   "ASSAYER.Hint.no-source": "Homebrew or renamed spells. Assayer never rewrites these: replace the spell from a compendium by hand, or keep it as it is.",
   "ASSAYER.Hint.unclassified": "CPR had no answer for these spells: its automation came from a module that is off (such as Gambit's Premades), or a lookup failed. Nothing was written. Turn those modules on and audit again; the browser console names any lookup that failed.",
   "ASSAYER.Hint.level-differs": "This copy is stored at another level than the CPR automation or SRD spell it would be repaired from. It is probably the statblock's higher-level version. Fix All leaves it alone, because a repair would reset it to the base level. Check it by hand.",
@@ -350,7 +335,6 @@
   "ASSAYER.Hint.fix-failed": "The run skipped this repair and carried on. The browser console has the error.",
   "ASSAYER.Hint.changed-since-snapshot": "Someone changed this spell, save DC, attack bonus, spell slots or caster level while Fix All ran, so the run left it as they had it, and Revert last run leaves it too. Audit again to see if it still needs a repair.",
   "ASSAYER.Hint.unknown": "A different version of Assayer recorded this finding. Audit again to refresh it.",
-
   "ASSAYER.Quiet.no-source": "spells with no source",
   "ASSAYER.Quiet.unclassified": "unclassified spells",
   "ASSAYER.Quiet.level-differs": "spells stored at a different level",
@@ -426,11 +410,26 @@
       "takeBack": "Take back last run",
       "fittable": "can be fitted",
       "hero": {
-        "fittable": { "one": "monster can be fitted", "many": "monsters can be fitted" },
-        "ready": { "one": "feature ready", "many": "features ready" },
-        "check": { "one": "feature to check", "many": "features to check" },
-        "hand": { "one": "feature by hand", "many": "features by hand" },
-        "fitted": { "one": "feature fitted", "many": "features fitted" }
+        "fittable": {
+          "one": "monster can be fitted",
+          "many": "monsters can be fitted"
+        },
+        "ready": {
+          "one": "feature ready",
+          "many": "features ready"
+        },
+        "check": {
+          "one": "feature to check",
+          "many": "features to check"
+        },
+        "hand": {
+          "one": "feature by hand",
+          "many": "features by hand"
+        },
+        "fitted": {
+          "one": "feature fitted",
+          "many": "features fitted"
+        }
       },
       "ready": "Ready",
       "check": "Check",
@@ -624,7 +623,7 @@
       "running": "Rehearsing with invisible throwaway creatures. About a minute.",
       "tip": "Fit a throwaway creature and play each feature as a real roll, to prove Cauldron carries them out on this server."
     },
-    "Migrated": "Farrier's settings and last run moved into Monster check. Farrier itself is no longer needed: turn it off in Manage Modules.",
-    "StillOn": "Farrier is now part of Assayer's Monster check. Turn Farrier off in Manage Modules so there is one hammer, not two."
+    "Migrated": "An older module's settings and last run moved into Monster check.",
+    "StillOn": "Monster check is part of Assayer now. Turn the older module off in Manage Modules so there is one hammer, not two."
   }
 }

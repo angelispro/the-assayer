@@ -1,8 +1,8 @@
 {
   "id": "the-assayer",
   "title": "Assayer",
-  "description": "Audits every NPC's spells for Cauldron of Plentiful Resources (CPR) or SRD compliance, adds the spells its statblock lists and corrects their limits and slots, repairs what can be repaired safely, and checks each spell save DC, spell attack bonus and caster level against the printed statblock. Monster check (folded in from Farrier) also fits each monster's features with Cauldron of Plentiful Resources' generic monster features and named premades.",
-  "version": "0.14.0",
+  "description": "Audits every NPC's spells for Cauldron of Plentiful Resources (CPR) or SRD compliance, adds the spells its statblock lists and corrects their limits and slots, repairs what can be repaired safely, and checks each spell save DC, spell attack bonus and caster level against the printed statblock. Monster check also fits each monster's features with Cauldron of Plentiful Resources' generic monster features and named premades.",
+  "version": "0.14.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14.370"
@@ -95,5 +95,5 @@
   "url": "https://github.com/angelispro/the-assayer",
   "bugs": "https://github.com/angelispro/the-assayer/issues",
   "manifest": "https://github.com/angelispro/the-assayer/releases/latest/download/module.json",
-  "download": "https://github.com/angelispro/the-assayer/releases/download/v0.14.0/the-assayer.zip"
+  "download": "https://github.com/angelispro/the-assayer/releases/download/v0.14.1/the-assayer.zip"
 }

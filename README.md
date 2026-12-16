@@ -6,14 +6,16 @@ Audit only reads. Fix All is the only thing that changes actors, it shows every 
 
 ## Requirements
 
-- Foundry VTT v13 and the dnd5e system 5.1 or later.
+- Foundry 13 or 14 and the dnd5e system 5.1 or later.
 - Recommended, not required: CPR (module id `chris-premades`). Without it the spell audit still checks against the SRD, checks DCs, attack bonuses and caster levels, adds listed spells and fixes limits and slots. Monster check's feature side needs CPR.
 
 ## Install
 
-1. Unzip `the-assayer-v<version>.zip`. It holds one folder, `the-assayer`.
-2. Put that folder in `Data/modules/` (on a hosted server, upload it through your host's file manager). Upgrading: delete the old `the-assayer` folder first. Fix All snapshots live in your world's folder, so an upgrade keeps them, and a run made by an earlier version can still be reverted.
-3. In your world, open Manage Modules, enable Assayer, and save. A new install needs the world launched again; an upgrade's install note says whether a reload is enough.
+1. On Foundry's setup screen, open **Add-on Modules**, press **Install Module**, and paste this into **Manifest URL**:
+   `https://github.com/angelispro/the-assayer/releases/latest/download/module.json`
+2. Launch your world, open **Manage Modules**, turn on Assayer, and save.
+
+Fix All snapshots live in your world's folder, so an update keeps them, and a run made by an earlier version can still be reverted.
 
 ## First use
 
@@ -67,8 +69,6 @@ Everything here is for the GM only; players see none of it.
 ## Beta, help and license
 
 Runs on Foundry 13 and 14, dnd5e 5 and 6.
-
-Install: in Foundry's Add-on Modules tab press **Install Module** and paste the manifest link from the latest release.
 
 This is a public beta: back up your world before you install it. Assayer was built with a lot of help from an AI assistant, code and words both. Report a problem on the repository's Issues page with your Foundry and dnd5e versions and any red lines from the console (F12).
 
