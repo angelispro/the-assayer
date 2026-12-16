@@ -1,0 +1,10 @@
+<ul class="fr-lines">
+  {{#each lines}}
+  <li class="fr-line {{kind}}">
+    {{#if tickable}}<input type="checkbox" data-action="tick" data-line="{{id}}" aria-label="{{name}}: {{title}}" {{#if ticked}}checked{{/if}} {{#if locked}}disabled{{/if}}>{{else}}<span class="fr-nobox"></span>{{/if}}
+    <div class="fr-what"><b>{{name}}</b><span>{{title}}{{#if text}}: {{text}}{{/if}}</span></div>
+    <a class="fr-open" data-action="item" data-item="{{itemId}}" data-tooltip="MCHECK.Line.open" aria-label="{{localize 'MCHECK.Line.open'}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <span class="fr-pill {{kind}}">{{pill}}</span>
+  </li>
+  {{/each}}
+</ul>

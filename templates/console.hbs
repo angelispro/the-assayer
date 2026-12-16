@@ -1,0 +1,172 @@
+{{!-- Layout C, "Summary first" (docs/mockups/c-summary.html), and the list of what
+     Fix All will change as a page of the console (docs/mockups/preview-a-page.html).
+     Fields are read as this.<name> so a Handlebars helper of the same name from
+     another module can never shadow one. --}}
+<div class="assayer-console">
+  {{#if this.notices.length}}
+  <div class="sm-notices">
+    {{#each this.notices}}
+    <div class="as-notice {{this.level}}"><i class="{{this.icon}}" aria-hidden="true"></i><div><b>{{this.title}}</b> <span>{{this.text}}</span></div></div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if this.previewOpen}}
+  <div class="pv-page-head">
+    <button type="button" data-action="back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{localize "ASSAYER.Preview.Back"}}</button>
+    <span class="where">{{this.meta}}</span>
+  </div>
+  <div class="sm-body">
+    <div class="pv-head">
+      <h2>{{this.preview.title}}</h2>
+      {{!-- preview.sentence is consoleView's own copy with every piece of data escaped. --}}
+      {{#if this.preview.sentence}}<p>{{{this.preview.sentence}}}</p>{{/if}}
+      <p class="meta">{{this.preview.meta}}</p>
+    </div>
+    {{#if this.preview.empty}}<p class="sm-empty">{{this.preview.empty}}</p>{{/if}}
+    <div class="pv-list">
+      {{#each this.preview.rows}}
+      <article class="pv-npc" data-status="{{this.status}}">
+        <div class="pv-who">
+          <button type="button" class="sm-chip {{this.status}}" data-action="open" data-uuid="{{this.uuid}}" title="{{this.title}}">{{#if this.marker}}<i class="{{this.marker.icon}}" role="img" aria-label="{{this.marker.label}}"></i>{{/if}}<span class="nm">{{this.name}}</span></button>
+          <span class="meta">{{this.changes}}</span>
+          {{#if this.stays}}<span class="meta flag">{{this.stays}}</span>{{/if}}
+        </div>
+        <div class="pv-groups">
+          {{#each this.groups}}
+          <div class="pv-g {{this.key}}">
+            <div class="pv-k"><i class="{{this.icon}}" aria-hidden="true"></i>{{this.label}}</div>
+            <div class="pv-its">
+              {{#each this.items}}<span class="pv-it">{{#if this.lv}}<span class="lv">{{this.lv}}</span>{{/if}}{{#if this.name}}<b>{{this.name}}</b>{{/if}}{{#if this.to}}<span class="pv-ft">{{#if this.was}}<span class="was">{{this.was}}</span>{{/if}}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i><b class="to">{{this.to}}</b></span>{{/if}}{{#each this.tags}}<span class="pv-tag{{#if this.plain}} plain{{/if}}">{{this.text}}</span>{{/each}}</span>{{/each}}
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </div>
+  {{else if this.hasAudit}}
+  <div class="sm-meta">{{this.meta}}</div>
+
+  <div class="sm-hero">
+    {{#each this.hero}}
+    <div class="sm-count {{this.status}}{{#if this.zero}} zero{{/if}}">
+      <div class="n">{{this.count}}{{#if this.was}}<small>{{this.was}}</small>{{/if}}</div>
+      <div class="lab">{{this.label}}</div>
+      <div class="why">{{this.why}}</div>
+      {{#if this.open}}<button type="button" class="pv-open" data-action="preview">{{this.open}} <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>{{/if}}
+    </div>
+    {{/each}}
+    <div class="sm-count spells">
+      <div class="lab">{{this.spellTotal}}</div>
+      <ul class="sm-verdicts">
+        {{#each this.verdicts}}
+        <li class="v-{{this.verdict}}{{#if this.nil}} nil{{/if}}"><i></i><span>{{this.label}}</span><b>{{this.count}}</b></li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+
+  {{#if this.flow}}
+  <div class="sm-flow" role="img" aria-label="{{this.flow.aria}}">
+    <div class="sm-row">
+      <span class="rl">{{this.flow.nowLabel}}{{#if this.flow.nowWhen}}<small>{{this.flow.nowWhen}}</small>{{/if}}</span>
+      <div class="sm-bar">{{#each this.flow.now}}<i class="{{this.cls}}" style="width: {{this.width}}%" title="{{this.title}}">{{#if this.show}}{{this.label}}{{/if}}</i>{{/each}}</div>
+    </div>
+    <div class="sm-row">
+      <span></span>
+      <svg class="sm-link" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="assayer-flow-gain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee9b3a" stop-opacity=".45"/><stop offset="1" stop-color="#93bd8d" stop-opacity=".45"/></linearGradient>
+          <linearGradient id="assayer-flow-flag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee9b3a" stop-opacity=".55"/><stop offset="1" stop-color="#e3664e" stop-opacity=".7"/></linearGradient>
+        </defs>
+        {{#each this.flow.bands}}<rect x="{{this.x}}" y="0" width="{{this.w}}" height="22" fill="{{this.fill}}"/>{{/each}}
+      </svg>
+    </div>
+    <div class="sm-row">
+      <span class="rl">{{this.flow.afterLabel}}{{#if this.flow.afterWhen}}<small>{{this.flow.afterWhen}}</small>{{/if}}</span>
+      <div class="sm-bar">{{#each this.flow.after}}<i class="{{this.cls}}" style="width: {{this.width}}%" title="{{this.title}}">{{#if this.show}}{{this.label}}{{/if}}</i>{{/each}}</div>
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="sm-body">
+    {{#if this.run}}
+    <section class="sm-run" aria-label="{{localize "ASSAYER.Run.title"}}">
+      <div class="t">{{localize "ASSAYER.Run.title"}}<span>{{this.run.at}}</span></div>
+      {{#each this.run.figures}}<div class="fig{{#if this.skip}} skip{{/if}}"><b>{{this.n}}</b><span>{{this.label}}</span></div>{{/each}}
+      <div class="snap">{{#if this.run.also}}<span>{{this.run.also}}</span>{{/if}}<span>{{localize "ASSAYER.Run.snapshot"}}</span>{{#if this.run.path}}<code title="{{this.run.path}}">{{this.run.path}}</code>{{/if}}{{#if this.run.earlier}}<span>{{this.run.earlier}}</span>{{/if}}{{#if this.run.noop}}<span>{{this.run.noop}}</span>{{/if}}</div>
+      {{#if this.run.fixed}}<span class="as-stamp">{{localize "ASSAYER.Run.stamp"}}</span>{{/if}}
+    </section>
+    {{/if}}
+
+    <div class="sm-h"><h2>{{localize "ASSAYER.NeedsYou"}}</h2><p>{{this.needsYouHint}}</p></div>
+
+    {{#each this.groups}}
+    <details class="sm-group" open>
+      <summary class="sm-ghead">
+        <i class="{{this.icon}}" aria-hidden="true"></i><span class="t">{{this.label}}</span>
+        {{#if this.fromRun}}<span class="new">{{this.fromLabel}}</span>{{/if}}
+        <span class="c"><b>{{this.countLead}}</b>{{#if this.countTail}} {{this.countTail}}{{/if}}</span>
+        <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
+      </summary>
+      <div class="sm-gbody">
+        <p class="hint">{{this.hint}}</p>
+        {{#each this.items}}
+        <div class="sm-spell{{#unless this.detail}} bare{{/unless}}">
+          {{#if this.detail}}
+          <div class="sp" title="{{this.title}}"><b>{{this.heading}}</b><span>{{this.actorCount}}</span>{{#if this.note}}<em>{{this.note}}</em>{{/if}}</div>
+          {{/if}}
+          <div class="sm-chips">
+            {{#each this.chips}}<button type="button" class="sm-chip" data-action="open" data-uuid="{{this.uuid}}" title="{{this.title}}">{{#if this.marker}}<i class="{{this.marker.icon}}" role="img" aria-label="{{this.marker.label}}"></i>{{/if}}{{this.name}}{{#if this.more}}<span class="x">×{{this.more}}</span>{{/if}}</button>{{/each}}
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </details>
+    {{/each}}
+
+    {{#if this.quiet}}<p class="sm-zero"><b>{{localize "ASSAYER.QuietLead"}}</b> {{this.quiet}}</p>{{/if}}
+
+    {{#if this.fixable.length}}
+    <details class="sm-more fixable">
+      <summary><i class="fa-solid fa-wrench" aria-hidden="true"></i><b>{{this.fixableTitle}}</b><span>{{this.fixableNote}}</span><i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></summary>
+      <div class="inner"><div class="sm-cols">
+        {{#each this.fixable}}<div><span title="{{this.name}}">{{#if this.marker}}<i class="{{this.marker.icon}}" role="img" aria-label="{{this.marker.label}}"></i> {{/if}}{{this.name}}</span><span>{{this.changes}}</span>{{#if this.dc}}<span class="dc">{{localize "ASSAYER.DcTag"}}</span>{{/if}}</div>{{/each}}
+      </div></div>
+    </details>
+    {{/if}}
+
+    {{#each this.notes}}
+    <details class="sm-more ed">
+      <summary><i class="fa-solid fa-circle-info" aria-hidden="true"></i><b>{{this.label}}</b><span>{{this.summary}}</span><i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></summary>
+      <div class="inner"><div class="sm-cols">
+        {{#each this.rows}}<div><span title="{{this.name}}">{{#if this.marker}}<i class="{{this.marker.icon}}" role="img" aria-label="{{this.marker.label}}"></i> {{/if}}{{this.name}}</span>{{#if this.count}}<span>{{this.count}}</span>{{/if}}</div>{{/each}}
+      </div></div>
+    </details>
+    {{/each}}
+
+    <details class="sm-more compliant">
+      <summary><i class="fa-solid fa-circle-check" aria-hidden="true"></i><b>{{this.compliantTitle}}</b><span>{{localize "ASSAYER.More.compliant"}}</span><i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></summary>
+      <div class="inner"><div class="sm-cols">
+        {{#each this.compliant}}<div><span title="{{this.name}}">{{#if this.marker}}<i class="{{this.marker.icon}}" role="img" aria-label="{{this.marker.label}}"></i> {{/if}}{{this.name}}</span></div>{{/each}}
+      </div></div>
+    </details>
+  </div>
+  {{else}}
+  <div class="sm-body"><p class="sm-empty">{{localize "ASSAYER.Empty"}}</p></div>
+  {{/if}}
+
+  {{!-- foot.html is consoleView's own copy with every piece of data escaped. --}}
+  <footer class="sm-foot">
+    <button type="button" data-action="audit" {{#if this.buttons.audit.disabled}}disabled{{/if}}><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{localize "ASSAYER.Audit"}}</button>
+    {{#if this.progress}}
+    <div class="mid"><div class="as-progress" data-progress role="status"><span class="bar"><i style="width: {{this.progress.pct}}%"></i></span><span class="label">{{this.progress.label}}</span></div></div>
+    {{else}}
+    <div class="mid{{#if this.foot.off}} off{{/if}}">{{{this.foot.html}}}</div>
+    {{/if}}
+    <button type="button" data-action="revert" {{#if this.buttons.revert.disabled}}disabled{{/if}} title="{{this.buttons.revert.title}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{localize "ASSAYER.Revert.Name"}}</button>
+    <button type="button" class="bright" data-action="fix" {{#if this.buttons.fix.disabled}}disabled{{/if}} title="{{this.buttons.fix.title}}"><i class="fa-solid fa-wrench" aria-hidden="true"></i> {{localize "ASSAYER.Fix.Name"}}</button>
+  </footer>
+</div>

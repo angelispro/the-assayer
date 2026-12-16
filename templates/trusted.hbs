@@ -1,0 +1,22 @@
+{{!-- The trusted spell sources page. A part must render exactly one element,
+     so everything sits in the one root below. Fields are read as this.<name>
+     so a Handlebars helper of the same name from another module can never
+     shadow one. --}}
+<div class="assayer-trusted-page">
+  <p class="hint">{{localize "ASSAYER.Trusted.Intro"}}</p>
+  <ul class="assayer-trusted">
+    {{#each this.packs}}
+    <li>
+      <label>
+        <input type="checkbox" name="pack" value="{{this.id}}"{{#if this.ticked}} checked{{/if}}{{#if this.fixed}} disabled{{/if}}>
+        <span class="label">{{this.label}}</span>
+        <small class="package">{{this.package}}</small>
+        {{#if this.fixed}}<small class="note">{{localize "ASSAYER.Trusted.Built"}}</small>{{/if}}
+      </label>
+    </li>
+    {{/each}}
+  </ul>
+  <footer class="form-footer">
+    <button type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> {{localize "ASSAYER.Trusted.Save"}}</button>
+  </footer>
+</div>

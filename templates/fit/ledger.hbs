@@ -1,0 +1,60 @@
+<div class="fr fr-ledger{{#if play}} fr-play{{/if}}">
+  <header class="fr-top">
+    <div class="fr-controls">
+      <select data-farrier="scope" aria-label="{{localize 'MCHECK.Ledger.scopeWorld'}}" {{#if busy}}disabled{{/if}}>
+        <option value="world" {{#if scopeWorld}}selected{{/if}}>{{localize "MCHECK.Ledger.scopeWorld"}}</option>
+        <option value="scene" {{#unless scopeWorld}}selected{{/unless}}>{{localize "MCHECK.Ledger.scopeScene"}}</option>
+      </select>
+      <input type="search" data-farrier="search" placeholder="{{localize 'MCHECK.Ledger.search'}}" aria-label="{{localize 'MCHECK.Ledger.search'}}" value="{{search}}">
+      <button type="button" data-action="read" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-rotate"></i> {{localize "MCHECK.Ledger.read"}}</button>
+    </div>
+    <div class="fr-hero">
+      <div class="fr-fig main"><b>{{totals.fittable}}</b><span>{{hero.fittable}}</span></div>
+      <div class="fr-fig ready"><b>{{totals.ready}}</b><span>{{hero.ready}}</span></div>
+      <div class="fr-fig check"><b>{{totals.check}}</b><span>{{hero.check}}</span></div>
+      <div class="fr-fig hand"><b>{{totals.hand}}</b><span>{{hero.hand}}</span></div>
+      <div class="fr-fig done"><b>{{totals.fitted}}</b><span>{{hero.fitted}}</span></div>
+    </div>
+    <p class="fr-meta">{{meta}}{{#if auditNote}} {{auditNote}}{{/if}}</p>
+    {{#if busy}}<div class="fr-progress" role="status"><i></i><span>{{busy}}</span></div>{{/if}}
+  </header>
+  <div class="fr-cols" aria-hidden="true">
+    <span>{{localize "MCHECK.Ledger.colMonster"}}</span><span>{{localize "MCHECK.Ledger.colSpells"}}</span><span>{{localize "MCHECK.Ledger.colFitted"}}</span>
+    <span class="n">{{localize "MCHECK.Ledger.ready"}}</span><span class="n">{{localize "MCHECK.Ledger.check"}}</span><span class="n">{{localize "MCHECK.Ledger.hand"}}</span>
+  </div>
+  <div class="fr-list">
+    {{#if empty}}<p class="fr-empty">{{empty}}</p>{{/if}}
+    {{#each rows}}
+    <section class="fr-row{{#if open}} open{{/if}}" data-uuid="{{uuid}}" data-name="{{key}}">
+      <div class="fr-head" data-action="toggle" role="button" tabindex="0" aria-expanded="{{#if open}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-chevron-right fr-chev"></i>
+        <img src="{{img}}" alt="" loading="lazy">
+        <span class="fr-name">{{name}}</span>
+        <span class="fr-spells {{spells.tone}}">{{spells.label}}</span>
+        <span class="fr-meter"><i class="done" style="width:{{bar.fitted}}%"></i><i class="ready" style="width:{{bar.ready}}%"></i><i class="check" style="width:{{bar.check}}%"></i><i class="hand" style="width:{{bar.hand}}%"></i></span>
+        <span class="fr-n ready{{#unless ready}} nil{{/unless}}">{{ready}}</span>
+        <span class="fr-n check{{#unless check}} nil{{/unless}}">{{check}}</span>
+        <span class="fr-n hand{{#unless hand}} nil{{/unless}}">{{hand}}</span>
+      </div>
+      {{#if open}}
+      <div class="fr-detail">
+        {{> assayerfit.lines}}
+        <div class="fr-rowfoot">
+          <button type="button" data-action="sheet"><i class="fa-solid fa-user"></i> {{localize "MCHECK.Ledger.sheet"}}</button>
+          <button type="button" data-action="card"><i class="fa-solid fa-clipboard-check"></i> {{localize "MCHECK.Ledger.card"}}</button>
+          <button type="button" class="go" data-action="fitOne" {{#unless canFit}}disabled{{/unless}}><i class="fa-solid fa-hammer"></i> {{fitLabel}}</button>
+        </div>
+      </div>
+      {{/if}}
+    </section>
+    {{/each}}
+    <p class="fr-empty fr-nomatch" hidden>{{localize "MCHECK.Ledger.emptySearch"}}</p>
+  </div>
+  <footer class="fr-foot">
+    <span class="fr-last">{{lastRun}}</span>
+    <button type="button" data-action="console" data-tooltip="MCHECK.Ledger.consoleTip"><i class="fa-solid fa-toolbox"></i> {{localize "MCHECK.Ledger.console"}}</button>
+    <button type="button" data-action="rehearse" data-tooltip="MCHECK.Rehearse.tip" {{#unless idle}}disabled{{/unless}}><i class="fa-solid fa-vial"></i> {{localize "MCHECK.Rehearse.button"}}</button>
+    <button type="button" data-action="takeBack" {{#unless canTakeBack}}disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> {{localize "MCHECK.Ledger.takeBack"}}</button>
+    <button type="button" class="go" data-action="fitAll" {{#unless canFitAll}}disabled{{/unless}}><i class="fa-solid fa-hammer"></i> {{fitAllLabel}}</button>
+  </footer>
+</div>

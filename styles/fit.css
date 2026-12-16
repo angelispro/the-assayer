@@ -1,0 +1,179 @@
+/* Monster check ledger, folded in from Farrier 0.3.0 (its .farrier classes kept). */
+/* Farrier. The Stable Ledger (#farrier-ledger) and the Fitting Card
+   (.farrier windows). Everything is scoped to .farrier, the class both
+   windows carry, so nothing here touches any other window. */
+
+/* ---------- Tokens ----------
+   Foundry v13's own warm palette and fonts, plus Farrier's four states. Set
+   on the window body, so the report reads the same in Foundry's light and
+   dark themes and the window header keeps Foundry's own look. */
+.farrier .fr {
+  --fr-font: "Signika", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --fr-display: "Modesto Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --fr-ink-1: #f7f3e8;
+  --fr-ink-2: #efe6d8;
+  --fr-ink-3: #d0b8a3;
+  --fr-ink-4: #9f8475;
+  --fr-ground: rgba(11, 10, 19, 0.9);
+  --fr-raise: rgba(239, 230, 216, 0.05);
+  --fr-rule: rgba(239, 230, 216, 0.1);
+  --fr-rule-strong: rgba(239, 230, 216, 0.2);
+  --fr-ready: #93bd8d;
+  --fr-check: #ee9b3a;
+  --fr-hand: #9db6d8;
+  --fr-done: #b3a391;
+  --fr-ember: #c9593f;
+  /* The type scale: meta (captions, counts), body (rows), head (names). */
+  --fr-meta: 11px;
+  --fr-body: 13px;
+  --fr-head: 15px;
+}
+
+/* ---------- Window ---------- */
+.farrier > .window-content { padding: 0; display: flex; flex-flow: column nowrap; overflow: hidden; }
+.farrier .fr {
+  flex: 1; min-height: 0; display: flex; flex-flow: column nowrap;
+  background: var(--fr-ground); color: var(--fr-ink-2);
+  font: var(--fr-body)/1.3 var(--fr-font);
+}
+.farrier .fr p { margin: 0; }
+.farrier .fr b { font-weight: 600; color: var(--fr-ink-1); }
+
+/* ---------- Controls ---------- */
+.farrier .fr button, .farrier .fr select, .farrier .fr input[type="search"] {
+  height: 30px; margin: 0; border-radius: 4px; border: 1px solid var(--fr-rule-strong);
+  background: var(--fr-raise); color: var(--fr-ink-2); font: 600 var(--fr-body) var(--fr-font);
+}
+.farrier .fr button { width: auto; flex: none; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.farrier .fr button:hover:not(:disabled), .farrier .fr button:focus-visible { border-color: var(--fr-ink-3); color: var(--fr-ink-1); box-shadow: none; outline: none; }
+.farrier .fr button:focus-visible, .farrier .fr .fr-head:focus-visible, .farrier .fr .fr-open:focus-visible { outline: 2px solid var(--fr-check); outline-offset: 1px; }
+.farrier .fr button:disabled { opacity: 0.45; cursor: default; }
+/* 0.12.1: the main button is an outline in ember, like the kit's other quiet buttons; no fill. */
+.farrier .fr button.go { background: transparent; border-color: #d96a4f; color: #f2a48f; }
+.farrier .fr button.go:hover:not(:disabled) { background: rgba(217, 106, 79, 0.16); border-color: #f2a48f; color: #ffd2c4; }
+.farrier .fr select { padding: 0 8px; }
+.farrier .fr select option { color: #1b1a22; background: #f7f3e8; }
+.farrier .fr input[type="search"] { padding: 0 10px; font-weight: 400; min-width: 0; }
+.farrier .fr input[type="search"]::placeholder { color: var(--fr-ink-4); }
+.farrier .fr input[type="checkbox"] { flex: none; margin: 0; width: 16px; height: 16px; accent-color: var(--fr-ember); }
+
+/* ---------- Ledger: top ---------- */
+.farrier .fr-top { padding: 12px 16px 10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--fr-rule-strong); }
+.farrier .fr-controls { display: flex; gap: 8px; }
+.farrier .fr-controls select { flex: 0 1 220px; }
+.farrier .fr-controls input { flex: 1 1 160px; }
+.farrier .fr-hero { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); }
+.farrier .fr-fig { padding: 0 12px; border-left: 1px solid var(--fr-rule-strong); min-width: 0; }
+.farrier .fr-fig:first-child { padding-left: 0; border-left: none; }
+.farrier .fr-fig b { display: block; font: 600 34px/1 var(--fr-display); font-variant-numeric: tabular-nums; color: var(--tone, var(--fr-ink-1)); }
+.farrier .fr-fig.main b { font-size: 52px; }
+.farrier .fr-fig span { display: block; margin-top: 3px; font-size: var(--fr-meta); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fr-ink-3); }
+.farrier .fr-fig.ready { --tone: var(--fr-ready); }
+.farrier .fr-fig.check { --tone: var(--fr-check); }
+.farrier .fr-fig.hand { --tone: var(--fr-hand); }
+.farrier .fr-fig.done { --tone: var(--fr-done); }
+.farrier .fr-meta { font-size: var(--fr-meta); color: var(--fr-ink-4); min-height: 14px; }
+.farrier .fr-progress { position: relative; height: 20px; border-radius: 3px; overflow: hidden; background: var(--fr-raise); }
+.farrier .fr-progress i { position: absolute; inset: 0; background: var(--fr-ember); opacity: 0.55; transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(.25,.8,.3,1); }
+.farrier .fr-progress span { position: relative; display: block; padding: 0 8px; font-size: var(--fr-meta); line-height: 20px; color: var(--fr-ink-1); font-variant-numeric: tabular-nums; }
+
+/* ---------- Ledger: the monsters ---------- */
+.farrier .fr-cols, .farrier .fr-head { display: grid; grid-template-columns: 12px 26px minmax(0, 1fr) 96px 120px 46px 46px 56px; align-items: center; gap: 8px; }
+.farrier .fr-cols { padding: 6px 16px; font-size: var(--fr-meta); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fr-ink-4); border-bottom: 1px solid var(--fr-rule); }
+.farrier .fr-cols span:first-child { grid-column: 1 / span 3; }
+.farrier .fr-cols .n, .farrier .fr-n { text-align: right; }
+.farrier .fr-list { flex: 1; min-height: 0; overflow: auto; }
+.farrier .fr-row { border-bottom: 1px solid var(--fr-rule); }
+.farrier .fr-head { padding: 5px 16px; cursor: pointer; }
+.farrier .fr-head:hover { background: var(--fr-raise); }
+.farrier .fr-head img { width: 26px; height: 26px; border: none; border-radius: 3px; object-fit: cover; object-position: top; }
+.farrier .fr-chev { font-size: 9px; color: var(--fr-ink-4); transition: transform 0.2s ease-out; }
+.farrier .fr-row.open .fr-chev { transform: rotate(90deg); }
+.farrier .fr-name { font-size: var(--fr-head); color: var(--fr-ink-1); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.farrier .fr-meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--fr-raise); }
+.farrier .fr-meter i { display: block; height: 100%; }
+.farrier .fr-meter .ready, .farrier .fr-pill.ready, .farrier .fr-pill.premade { --tone: var(--fr-ready); }
+.farrier .fr-meter .check, .farrier .fr-pill.check { --tone: var(--fr-check); }
+.farrier .fr-meter .hand, .farrier .fr-pill.hand { --tone: var(--fr-hand); }
+.farrier .fr-meter .done, .farrier .fr-pill.done { --tone: var(--fr-done); }
+.farrier .fr-meter i { background: var(--tone); }
+.farrier .fr-n { font: 600 var(--fr-head) var(--fr-font); font-variant-numeric: tabular-nums; }
+.farrier .fr-n.ready { color: var(--fr-ready); }
+.farrier .fr-n.check { color: var(--fr-check); }
+.farrier .fr-n.hand { color: var(--fr-hand); }
+.farrier .fr-n.nil { color: var(--fr-ink-4); opacity: 0.5; font-weight: 400; }
+.farrier .fr-detail { padding: 2px 16px 12px 62px; background: rgba(0, 0, 0, 0.22); }
+.farrier .fr-rowfoot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; }
+.farrier .fr-empty { padding: 28px 16px; text-align: center; color: var(--fr-ink-3); line-height: 1.5; }
+
+/* ---------- The feature lines (both windows) ---------- */
+.farrier .fr-lines { list-style: none; margin: 0; padding: 0; }
+.farrier .fr-line { display: grid; grid-template-columns: 16px minmax(0, 1fr) 20px auto; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--fr-rule); }
+.farrier .fr-line:first-child { border-top: none; }
+.farrier .fr-nobox { width: 16px; }
+.farrier .fr-what { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.farrier .fr-what b { font-size: var(--fr-body); }
+.farrier .fr-what span { color: var(--fr-ink-3); line-height: 1.35; }
+.farrier .fr-line.hand .fr-what b, .farrier .fr-line.done .fr-what b { color: var(--fr-ink-2); }
+.farrier .fr-open { color: var(--fr-ink-4); font-size: 11px; text-align: center; cursor: pointer; }
+.farrier .fr-open:hover { color: var(--fr-ink-1); text-shadow: none; }
+.farrier .fr-pill { justify-self: end; min-width: 58px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tone); color: var(--tone); font-size: var(--fr-meta); font-weight: 700; letter-spacing: 0.04em; text-align: center; white-space: nowrap; }
+.farrier .fr-pill.ready, .farrier .fr-pill.premade { background: rgba(147, 189, 141, 0.14); }
+.farrier .fr-pill.done { border-style: dashed; }
+
+/* ---------- Foot (both windows) ---------- */
+.farrier .fr-foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--fr-rule-strong); background: rgba(0, 0, 0, 0.25); }
+.farrier .fr-last { flex: 1; min-width: 0; font-size: var(--fr-meta); color: var(--fr-ink-4); line-height: 1.35; }
+
+/* ---------- Fitting Card ---------- */
+.farrier .fr-card .fr-list { padding: 4px 16px; max-height: 60vh; }
+.farrier .fr-ident { display: flex; gap: 9px; align-items: flex-start; margin: 12px 16px 2px !important; padding: 8px 10px; border: 1px dashed var(--fr-rule-strong); border-radius: 4px; background: rgba(0, 0, 0, 0.22); color: var(--fr-ink-3); line-height: 1.4; }
+.farrier .fr-ident i { margin-top: 2px; color: var(--fr-check); }
+
+/* ---------- Motion (Inked): plays once, after a read ----------
+   ink-in for the figures and the list, drain for the meters. Only opacity,
+   a short blur and transform move. Off under "Motion: Off" (no fr-play
+   class) and under the device's reduce-motion setting. */
+@keyframes fr-ink { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+@keyframes fr-drain { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.farrier .fr-play .fr-fig { animation: fr-ink 0.55s ease-out both; }
+.farrier .fr-play .fr-fig:nth-child(2) { animation-delay: 0.25s; }
+.farrier .fr-play .fr-fig:nth-child(3) { animation-delay: 0.5s; }
+.farrier .fr-play .fr-fig:nth-child(4) { animation-delay: 0.75s; }
+.farrier .fr-play .fr-fig:nth-child(5) { animation-delay: 1s; }
+.farrier .fr-play .fr-list { animation: fr-ink 0.55s ease-out 0.25s both; }
+.farrier .fr-play .fr-meter { transform-origin: left; animation: fr-drain 0.4s cubic-bezier(.25,.8,.3,1) 0.5s both; }
+@media (prefers-reduced-motion: reduce) {
+  .farrier .fr-play .fr-fig, .farrier .fr-play .fr-list, .farrier .fr-play .fr-meter { animation: none; }
+  .farrier .fr-chev, .farrier .fr-progress i { transition: none; }
+}
+
+/* ---------- The rehearsal's report, a card in chat ----------
+   Chat is light or dark with Foundry's theme, so the card takes the chat's own text colour and
+   only the marks carry colour. */
+.farrier-report h3 { margin: 0 0 4px; border: none; font-size: 15px; }
+.farrier-report p { margin: 0 0 6px; }
+.farrier-report ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.farrier-report li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; align-items: start; padding: 3px 0; border-top: 1px solid rgba(128, 128, 128, 0.25); }
+.farrier-report li > i { margin-top: 3px; text-align: center; }
+.farrier-report li.ok > i { color: #3f8f4f; }
+.farrier-report li.bad > i { color: #c9402b; }
+.farrier-report li.skip > i { opacity: 0.5; }
+.farrier-report li.skip { opacity: 0.75; }
+.farrier-report li b { font-weight: 600; }
+.farrier-report li span { display: block; font-size: 12px; opacity: 0.85; }
+.farrier-report .foot { margin: 0; font-size: 12px; opacity: 0.75; }
+
+.farrier .fr-spells { font-size: var(--fr-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fr-ink-4); }
+.farrier .fr-spells.fix { color: #ee9b3a; }
+.farrier .fr-spells.needs { color: #e3664e; }
+.farrier .fr-spells.ok { color: #93bd8d; }
+
+/* ---------- Foundry's light theme (0.12.4) ----------
+   Monster check keeps its dark ledger look in both themes: it reads the same either way (checked live in 13.351, light
+   and dark). These rules make that explicit: an opaque ground, so a light page never shows through the window, and dark
+   native controls (the drop-down, the scroll bar, the tick boxes). The rehearsal's chat card follows the chat's theme. */
+.theme-light .farrier .fr,
+.farrier.theme-light .fr { --fr-ground: rgb(17, 16, 25); color-scheme: dark; }
+.theme-light .farrier .fr select option,
+.farrier.theme-light .fr select option { color: #1b1a22; background: #f7f3e8; }

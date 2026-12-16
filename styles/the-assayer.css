@@ -1,0 +1,480 @@
+/* Assayer. Layout C, "Summary first", lifted from docs/mockups/c-summary.html.
+   Everything is scoped to the console window (#the-assayer-console) or the Actors
+   directory (#actors, or #actors-popout when popped out), so nothing here touches
+   any other window. */
+
+/* ---------- Tokens ----------
+   The palette and fonts the mockup copied from Foundry v13's foundry2.css, plus the
+   module's own status colours. Set on the console body, not the window, so the
+   report reads the same in Foundry's light and dark themes and the window header
+   keeps Foundry's own look. */
+#the-assayer-console .assayer-console {
+  --font-body: "Signika", "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: "Modesto Condensed", "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-warm-1: #ee9b3a;
+  --color-warm-2: #c9593f;
+  --color-cool-4: #302831;
+  --color-light-1: #f7f3e8;
+  --color-light-2: #efe6d8;
+  --color-light-3: #e7d1b1;
+  --color-light-4: #d0b8a3;
+  --color-light-5: #9f8475;
+  --color-light-6: #816b66;
+  --color-level-info: #59a1f6;
+  --color-level-warning: #ee9b3a;
+
+  --as-flagged: #e3664e;
+  --as-fixable: #ee9b3a;
+  --as-compliant: #93bd8d;
+  --as-info: #9db6d8;
+  --as-rule: rgba(239, 230, 216, 0.09);
+  --as-rule-strong: rgba(239, 230, 216, 0.18);
+}
+#actors,
+#actors-popout {
+  --as-flagged: #e3664e;
+  --as-fixable: #ee9b3a;
+}
+
+/* The type scale: three text sizes, far enough apart to read as levels.
+   meta: captions, meta lines, small labels, counts; body: copy, chips, list
+   rows; head: group headings and their icons. The two display-face sizes (the
+   62px status counts, and 20px for the section title and the last run's
+   figures) stay literal. */
+#the-assayer-console {
+  --as-fs-meta: 11px;
+  --as-fs-body: 13px;
+  --as-fs-head: 16px;
+}
+
+/* ---------- Window ---------- */
+#the-assayer-console > .window-content { padding: 0; display: flex; flex-flow: column nowrap; overflow: hidden; }
+#the-assayer-console .assayer-console {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-flow: column nowrap;
+  background: rgba(11, 10, 19, 0.9);
+  color: var(--color-light-2);
+  font-family: var(--font-body);
+  font-size: var(--as-fs-body);
+  line-height: 1.25;
+}
+
+/* ---------- Notices ---------- */
+#the-assayer-console .sm-notices { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 0; }
+#the-assayer-console .as-notice { display: flex; align-items: flex-start; gap: 9px; padding: 7px 10px; border-radius: 4px; border: 1px solid; font-size: var(--as-fs-body); line-height: 1.35; }
+#the-assayer-console .as-notice > i { flex: none; margin-top: 2px; font-size: var(--as-fs-head); }
+#the-assayer-console .as-notice b { color: var(--color-light-1); font-weight: 600; }
+#the-assayer-console .as-notice span { color: var(--color-light-3); }
+#the-assayer-console .as-notice.info { background: rgba(47, 80, 132, 0.28); border-color: rgba(89, 161, 246, 0.45); }
+#the-assayer-console .as-notice.info > i { color: var(--color-level-info); }
+#the-assayer-console .as-notice.warning { background: rgba(214, 150, 0, 0.14); border-color: rgba(238, 155, 58, 0.5); }
+#the-assayer-console .as-notice.warning > i { color: var(--color-level-warning); }
+#the-assayer-console .as-notice.error { background: rgba(105, 0, 8, 0.45); border-color: rgba(206, 7, 7, 0.75); }
+#the-assayer-console .as-notice.error > i { color: #ff6b5e; }
+
+/* ---------- Summary: meta line, big counts, spell verdicts ---------- */
+#the-assayer-console .sm-meta { padding: 12px 16px 0; font-size: var(--as-fs-meta); color: var(--color-light-5); letter-spacing: 0.01em; }
+
+#the-assayer-console .sm-hero { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; padding: 6px 16px 4px; }
+#the-assayer-console .sm-count { position: relative; padding: 2px 14px 4px 16px; border-left: 1px solid var(--as-rule-strong); }
+#the-assayer-console .sm-count:first-child { border-left: none; padding-left: 0; }
+#the-assayer-console .sm-count .n { display: flex; align-items: baseline; gap: 10px; font: 600 62px/1 var(--font-display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--tone); }
+#the-assayer-console .sm-count .n small { font: 600 var(--as-fs-meta) var(--font-body); letter-spacing: 0; color: var(--color-light-5); }
+#the-assayer-console .sm-count .lab { margin-top: 2px; font-size: var(--as-fs-meta); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-light-1); }
+#the-assayer-console .sm-count .why { margin-top: 2px; font-size: var(--as-fs-body); line-height: 1.35; color: var(--color-light-4); }
+#the-assayer-console .sm-count.flagged { --tone: var(--as-flagged); }
+#the-assayer-console .sm-count.fixable { --tone: var(--as-fixable); }
+#the-assayer-console .sm-count.compliant { --tone: var(--as-compliant); }
+#the-assayer-console .sm-count.zero .n { opacity: 0.45; }
+#the-assayer-console .sm-count.spells .lab { margin: 4px 0 6px; }
+#the-assayer-console .sm-verdicts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+#the-assayer-console .sm-verdicts li { display: flex; align-items: center; gap: 6px; font-size: var(--as-fs-body); line-height: 1.3; color: var(--color-light-4); }
+#the-assayer-console .sm-verdicts li i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+#the-assayer-console .sm-verdicts li span { flex: 1; }
+#the-assayer-console .sm-verdicts li b { color: var(--color-light-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+#the-assayer-console .sm-verdicts li.nil { opacity: 0.5; }
+/* Each verdict a shade of its family: passes green, repairs amber, needs-a-person red. */
+#the-assayer-console .sm-verdicts .v-cpr-current i { background: #93bd8d; }
+#the-assayer-console .sm-verdicts .v-srd-equivalent i { background: #6f9a69; }
+#the-assayer-console .sm-verdicts .v-trusted i { background: var(--as-compliant); }
+#the-assayer-console .sm-verdicts .v-cpr-stale i { background: #f6c27c; }
+#the-assayer-console .sm-verdicts .v-automation-available i { background: #ee9b3a; }
+#the-assayer-console .sm-verdicts .v-srd-drifted i { background: #c47a23; }
+#the-assayer-console .sm-verdicts .v-no-source i { background: #e3664e; }
+#the-assayer-console .sm-verdicts .v-unclassified i { background: #a8402f; }
+
+/* ---------- Now vs after Fix All ---------- */
+#the-assayer-console .sm-flow { padding: 10px 16px 12px; border-bottom: 1px solid var(--as-rule-strong); }
+#the-assayer-console .sm-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; }
+#the-assayer-console .sm-row .rl { font-size: var(--as-fs-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-light-4); line-height: 1.15; }
+#the-assayer-console .sm-row .rl small { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--color-light-6); font-size: var(--as-fs-meta); }
+#the-assayer-console .sm-bar { display: flex; height: 22px; border-radius: 3px; overflow: hidden; background: var(--color-cool-4); }
+#the-assayer-console .sm-bar i { display: flex; align-items: center; min-width: 0; padding: 0 7px; font: normal 600 var(--as-fs-meta) var(--font-body); color: rgba(11, 10, 19, 0.88); white-space: nowrap; overflow: hidden; }
+#the-assayer-console .sm-bar i + i { box-shadow: inset 1px 0 0 rgba(11, 10, 19, 0.6); }
+#the-assayer-console .sm-bar .flagged { background: var(--as-flagged); }
+#the-assayer-console .sm-bar .fixable { background: var(--as-fixable); }
+#the-assayer-console .sm-bar .compliant { background: var(--as-compliant); }
+#the-assayer-console .sm-bar .gained { background: repeating-linear-gradient(-45deg, #a9cfa3 0 6px, var(--as-compliant) 6px 12px); }
+#the-assayer-console .sm-bar .newflag { background: repeating-linear-gradient(-45deg, #f08c78 0 4px, var(--as-flagged) 4px 8px); }
+#the-assayer-console .sm-link { display: block; width: 100%; height: 22px; }
+
+/* ---------- Report body ---------- */
+#the-assayer-console .sm-body { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px 16px; }
+#the-assayer-console .sm-h { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 8px; }
+#the-assayer-console .sm-h h2 { margin: 0; padding: 0; border: none; font: 600 20px/1 var(--font-display); letter-spacing: 0.02em; color: var(--color-light-1); }
+#the-assayer-console .sm-h p { margin: 0; font-size: var(--as-fs-body); color: var(--color-light-5); }
+#the-assayer-console .sm-empty { margin: 6px 0; font-size: var(--as-fs-body); line-height: 1.45; color: var(--color-light-4); }
+
+/* The last run: what it wrote, what it skipped, and where its snapshot is. */
+#the-assayer-console .sm-run { display: grid; grid-template-columns: auto repeat(4, minmax(min-content, auto)) minmax(150px, 1fr); align-items: center; gap: 4px 18px; margin-bottom: 14px; padding: 9px 12px; border: 1px dashed rgba(239, 230, 216, 0.3); border-radius: 4px; background: rgba(0, 0, 0, 0.22); }
+#the-assayer-console .sm-run .t { font-size: var(--as-fs-meta); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-light-3); line-height: 1.3; }
+#the-assayer-console .sm-run .t span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--color-light-5); font-size: var(--as-fs-meta); }
+#the-assayer-console .sm-run .fig b { display: block; font: 600 20px/1 var(--font-display); color: var(--color-light-1); font-variant-numeric: tabular-nums; }
+#the-assayer-console .sm-run .fig span { font-size: var(--as-fs-meta); color: var(--color-light-4); }
+#the-assayer-console .sm-run .fig.skip b { color: var(--as-flagged); }
+#the-assayer-console .sm-run .snap { justify-self: end; width: 100%; max-width: 230px; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--as-fs-meta); color: var(--color-light-4); text-align: right; }
+#the-assayer-console .sm-run .snap code { padding: 0; border: none; background: none; font: var(--as-fs-meta) var(--font-mono); color: var(--color-light-6); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: rtl; text-align: left; }
+/* The "Fixed" stamp on a run that changed something: the compliant green, pressed on at a slant across the
+   panel's top edge, so it takes no room from the figures. */
+#the-assayer-console .sm-run:has(> .as-stamp) { position: relative; margin-top: 8px; }
+#the-assayer-console .sm-run .as-stamp { position: absolute; top: -15px; right: 14px; padding: 1px 8px 0; border: 2px solid var(--as-compliant); border-radius: 3px; background: #121119; box-shadow: inset 0 0 0 1px rgba(147, 189, 141, 0.35); color: var(--as-compliant); font: 700 var(--as-fs-meta)/1.2 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transform: rotate(-8deg); }
+
+/* A group per reason; native <details>, so each opens and closes with no script. */
+#the-assayer-console .sm-group { margin-bottom: 8px; border: 1px solid var(--color-cool-4); border-radius: 4px; background: rgba(0, 0, 0, 0.2); overflow: hidden; }
+#the-assayer-console .sm-ghead { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px 8px 14px; position: relative; cursor: pointer; }
+#the-assayer-console .sm-ghead::-webkit-details-marker { display: none; }
+#the-assayer-console .sm-ghead::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--as-flagged); }
+#the-assayer-console .sm-ghead:hover { background: rgba(255, 255, 255, 0.04); }
+#the-assayer-console .sm-ghead:focus-visible { outline: 1px solid var(--color-warm-2); outline-offset: -1px; }
+#the-assayer-console .sm-ghead > i:first-of-type { flex: none; color: var(--as-flagged); font-size: var(--as-fs-head); }
+#the-assayer-console .sm-ghead .t { font-size: var(--as-fs-head); font-weight: 600; color: var(--color-light-1); }
+#the-assayer-console .sm-ghead .new { padding: 1px 6px; border-radius: 3px; background: rgba(227, 102, 78, 0.2); color: #ffb3a6; font-size: var(--as-fs-meta); font-weight: 600; }
+#the-assayer-console .sm-ghead .c { margin-left: auto; font-size: var(--as-fs-body); color: var(--color-light-4); font-variant-numeric: tabular-nums; }
+#the-assayer-console .sm-ghead .c b { color: var(--color-light-1); font-weight: 600; }
+#the-assayer-console .sm-ghead .chev { color: var(--color-light-5); transition: transform 0.15s; }
+#the-assayer-console .sm-group:not([open]) .chev { transform: rotate(-90deg); }
+#the-assayer-console .sm-gbody { padding: 0 10px 10px 14px; }
+#the-assayer-console .sm-gbody .hint { margin: 0 0 8px; font-size: var(--as-fs-body); line-height: 1.4; color: var(--color-light-4); max-width: 70ch; }
+#the-assayer-console .sm-spell { display: grid; grid-template-columns: 210px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--as-rule); }
+#the-assayer-console .sm-spell.bare { grid-template-columns: 1fr; }
+#the-assayer-console .sm-spell .sp b { display: block; font-weight: 600; color: var(--color-light-1); font-size: var(--as-fs-body); }
+#the-assayer-console .sm-spell .sp span { font-size: var(--as-fs-meta); color: var(--color-light-5); }
+#the-assayer-console .sm-spell .sp em { display: block; margin-top: 2px; font-style: normal; font-size: var(--as-fs-meta); line-height: 1.3; color: var(--as-info); }
+#the-assayer-console .sm-chips { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+#the-assayer-console .sm-chip { all: unset; position: relative; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 10px; border-radius: 3px; background: rgba(239, 230, 216, 0.06); color: var(--color-light-2); font: var(--as-fs-body) var(--font-body); cursor: pointer; white-space: nowrap; overflow: hidden; }
+#the-assayer-console .sm-chip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--as-flagged); }
+#the-assayer-console .sm-chip:hover { background: rgba(88, 74, 117, 0.45); color: var(--color-light-1); }
+#the-assayer-console .sm-chip:focus-visible { outline: 1px solid var(--color-warm-2); }
+#the-assayer-console .sm-chip .x { color: var(--color-light-5); font-size: var(--as-fs-meta); }
+#the-assayer-console .sm-chip > i { font-size: var(--as-fs-meta); color: var(--color-light-6); }
+#the-assayer-console .sm-zero { margin: 6px 0 16px; font-size: var(--as-fs-body); line-height: 1.45; color: var(--color-light-6); }
+#the-assayer-console .sm-zero b { color: var(--color-light-5); font-weight: 600; }
+
+/* Fixable, notes and compliant: collapsed lists under the groups. */
+#the-assayer-console .sm-more { margin-bottom: 8px; border: 1px solid var(--color-cool-4); border-radius: 4px; background: rgba(0, 0, 0, 0.14); }
+#the-assayer-console .sm-more > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; cursor: pointer; font-size: var(--as-fs-body); color: var(--color-light-2); }
+#the-assayer-console .sm-more > summary::-webkit-details-marker { display: none; }
+#the-assayer-console .sm-more > summary .chev { margin-left: auto; color: var(--color-light-5); transform: rotate(-90deg); transition: transform 0.15s; }
+#the-assayer-console .sm-more[open] > summary .chev { transform: none; }
+#the-assayer-console .sm-more > summary b { color: var(--color-light-1); font-weight: 600; }
+#the-assayer-console .sm-more > summary span { font-size: var(--as-fs-body); color: var(--color-light-5); }
+#the-assayer-console .sm-more.fixable > summary > i:first-child { color: var(--as-fixable); }
+#the-assayer-console .sm-more.ed > summary > i:first-child { color: var(--as-info); }
+#the-assayer-console .sm-more.compliant > summary > i:first-child { color: var(--as-compliant); }
+#the-assayer-console .sm-more .inner { padding: 0 12px 12px; }
+#the-assayer-console .sm-cols { columns: 3; column-gap: 18px; font-size: var(--as-fs-body); }
+#the-assayer-console .sm-cols div { display: flex; gap: 6px; break-inside: avoid; padding: 2px 0; color: var(--color-light-3); }
+#the-assayer-console .sm-cols div span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#the-assayer-console .sm-cols div span + span { color: var(--color-light-5); font-variant-numeric: tabular-nums; }
+#the-assayer-console .sm-cols div .dc { color: var(--as-fixable); font-size: var(--as-fs-meta); font-weight: 700; }
+#the-assayer-console .sm-cols i { font-size: var(--as-fs-meta); color: var(--color-light-6); }
+
+/* ---------- Footer: Audit, what Fix All would do, Revert last run, Fix All ---------- */
+#the-assayer-console .sm-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--color-cool-4); background: rgba(0, 0, 0, 0.32); }
+#the-assayer-console .sm-foot .mid { flex: 1; min-width: 0; font-size: var(--as-fs-body); color: var(--color-light-4); line-height: 1.35; }
+#the-assayer-console .sm-foot .mid b { color: var(--color-light-1); font-weight: 600; }
+#the-assayer-console .sm-foot .mid.off { color: #ff9c8c; }
+#the-assayer-console .sm-foot button { --button-size: 2.25rem; flex: none; width: auto; }
+/* Fix All keeps Foundry's .bright capitals and the mockup's weight, spacing and padding, drawn as an amber outline with
+   no fill (0.12.1), the kit's house look for buttons. */
+#the-assayer-console .sm-foot button.bright { padding: 0 1.1rem; font-weight: 600; letter-spacing: 0.03em; background: transparent; border: 1px solid #ee9b3a; color: #ee9b3a; --button-text-color: #ee9b3a; box-shadow: none; }
+#the-assayer-console .sm-foot button.bright:hover:not(:disabled) { background: rgba(238, 155, 58, 0.14); border-color: #f5b86a; color: #f5b86a; --button-text-color: #f5b86a; }
+#the-assayer-console .sm-foot button.bright:disabled { border-style: dashed; opacity: 0.5; }
+/* Audit and Revert last run: cream outlines. The console is always dark, so Foundry's light theme must not give them
+   its dark text (0.12.1, seen live: both nearly vanished in the light theme). */
+#the-assayer-console .sm-foot button:not(.bright) { background: transparent; border: 1px solid var(--color-light-4); color: var(--color-light-2); --button-text-color: var(--color-light-2); box-shadow: none; }
+#the-assayer-console .sm-foot button:not(.bright):hover:not(:disabled) { background: rgba(239, 230, 216, 0.08); border-color: var(--color-light-1); color: var(--color-light-1); --button-text-color: var(--color-light-1); }
+#the-assayer-console .sm-foot button:not(.bright):disabled { border-style: dashed; opacity: 0.5; }
+
+#the-assayer-console .as-progress { display: flex; align-items: center; gap: 10px; font-size: var(--as-fs-body); color: var(--color-light-3); }
+#the-assayer-console .as-progress .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--color-cool-4); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4); }
+#the-assayer-console .as-progress .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--color-warm-2), var(--color-warm-1)); border-radius: 4px; }
+#the-assayer-console .as-progress .label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+/* ---------- The list of what Fix All will change (docs/mockups/preview-a-page.html) ----------
+   A page of the console in place of the summary. One row per NPC with a planned write; colours and the three
+   text sizes are the console's own. */
+
+/* A fixable chip wears the hatched amber stripe of the sidebar badge; a flagged chip keeps the red. */
+#the-assayer-console .sm-chip.fixable::before { background: repeating-linear-gradient(-45deg, var(--as-fixable) 0 3px, rgba(238, 155, 58, 0.35) 3px 6px); }
+#the-assayer-console .sm-chip { max-width: 100%; }
+#the-assayer-console .sm-chip .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* The way in: a link under the Fixable count. */
+#the-assayer-console .pv-open { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding-bottom: 1px; border-bottom: 1px dashed rgba(238, 155, 58, 0.55); font: 600 var(--as-fs-body)/1.2 var(--font-body); color: var(--as-fixable); cursor: pointer; }
+#the-assayer-console .pv-open:hover { color: var(--color-light-1); border-bottom-color: var(--color-light-3); }
+#the-assayer-console .pv-open:focus-visible { outline: 1px solid var(--color-warm-2); outline-offset: 2px; }
+
+/* The page's head: Back, and where the list was read from. */
+#the-assayer-console .pv-page-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--as-rule-strong); }
+#the-assayer-console .pv-page-head .where { margin-left: auto; font-size: var(--as-fs-meta); color: var(--color-light-5); }
+#the-assayer-console .pv-page-head button { --button-size: 1.9rem; flex: none; width: auto; }
+
+#the-assayer-console .pv-head { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; }
+#the-assayer-console .pv-head h2 { margin: 0; padding: 0; border: none; font: 600 20px/1 var(--font-display); letter-spacing: 0.02em; color: var(--color-light-1); }
+#the-assayer-console .pv-head p { margin: 0; max-width: 80ch; font-size: var(--as-fs-body); line-height: 1.4; color: var(--color-light-4); }
+#the-assayer-console .pv-head p b { color: var(--color-light-1); font-weight: 600; font-variant-numeric: tabular-nums; }
+#the-assayer-console .pv-head p.meta { font-size: var(--as-fs-meta); color: var(--color-light-5); }
+
+#the-assayer-console .pv-list { container-type: inline-size; border-top: 1px solid var(--as-rule); }
+#the-assayer-console .pv-npc { display: grid; grid-template-columns: 210px 1fr; gap: 6px 14px; padding: 9px 0; border-bottom: 1px solid var(--as-rule); }
+#the-assayer-console .pv-npc:last-child { border-bottom: none; }
+#the-assayer-console .pv-who { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+#the-assayer-console .pv-who .meta { font-size: var(--as-fs-meta); line-height: 1.3; color: var(--color-light-5); }
+#the-assayer-console .pv-who .meta.flag { color: var(--as-flagged); }
+
+#the-assayer-console .pv-groups { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding-top: 2px; }
+#the-assayer-console .pv-g { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: baseline; }
+#the-assayer-console .pv-k { display: flex; align-items: center; gap: 6px; font-size: var(--as-fs-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-light-4); line-height: 1.15; white-space: nowrap; }
+#the-assayer-console .pv-k > i { flex: none; font-size: var(--as-fs-body); color: var(--color-light-6); align-self: center; }
+#the-assayer-console .pv-its { display: flex; flex-wrap: wrap; gap: 3px 18px; min-width: 0; }
+#the-assayer-console .pv-it { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: var(--as-fs-body); line-height: 1.3; color: var(--color-light-3); }
+#the-assayer-console .pv-it b { font-weight: 600; color: var(--color-light-1); white-space: nowrap; }
+#the-assayer-console .pv-it .lv { color: var(--color-light-4); }
+#the-assayer-console .pv-tag { padding: 0 6px; border-radius: 3px; background: rgba(239, 230, 216, 0.07); font-size: var(--as-fs-meta); line-height: 1.5; color: var(--as-info); white-space: nowrap; }
+#the-assayer-console .pv-tag.plain { background: none; padding: 0; color: var(--color-light-4); font-size: var(--as-fs-body); }
+#the-assayer-console .pv-ft { display: inline-flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
+#the-assayer-console .pv-ft .was { color: var(--color-light-5); }
+#the-assayer-console .pv-ft > i { align-self: center; font-size: var(--as-fs-meta); color: var(--color-light-6); }
+#the-assayer-console .pv-ft .to { font-weight: 600; color: var(--color-light-1); }
+
+/* A narrow window: the chip sits above its changes. */
+@container (max-width: 560px) {
+  #the-assayer-console .pv-npc { grid-template-columns: 1fr; gap: 4px; }
+  #the-assayer-console .pv-who { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+  #the-assayer-console .pv-g { grid-template-columns: 112px 1fr; gap: 8px; }
+}
+
+/* ---------- Actors sidebar badge: a stripe on the row's left edge ----------
+   Solid red for flagged, hatched amber for fixable, nothing for compliant. The
+   same in the sidebar and in a popped-out directory. */
+#actors .directory-item[data-assayer],
+#actors-popout .directory-item[data-assayer] { position: relative; }
+#actors .directory-item[data-assayer]::before,
+#actors-popout .directory-item[data-assayer]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; z-index: 1; }
+#actors .directory-item[data-assayer="flagged"]::before,
+#actors-popout .directory-item[data-assayer="flagged"]::before { background: var(--as-flagged); }
+#actors .directory-item[data-assayer="fixable"]::before,
+#actors-popout .directory-item[data-assayer="fixable"]::before { background: repeating-linear-gradient(-45deg, var(--as-fixable) 0 3px, rgba(238, 155, 58, 0.3) 3px 6px); }
+#actors .directory-item[data-assayer="flagged"],
+#actors-popout .directory-item[data-assayer="flagged"] { background: linear-gradient(90deg, rgba(227, 102, 78, 0.12), transparent 45%); }
+
+/* ---------- Inked motion ----------
+   The shared spec (pick B, 2026-11-13), its values copied here. motion.js adds
+   these classes only when the Motion setting is Full and the device does not
+   ask for reduced motion, and only once per audit or run. Every class rests at
+   the plain look, so with no animation the end state shows at once. Only
+   opacity, transform and a short-lived blur move. */
+@keyframes assayer-ink { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+@keyframes assayer-seal { from { transform: scale(1.7) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
+@keyframes assayer-drain { from { transform: scale(1) rotate(-8deg); } to { transform: scale(0) rotate(-8deg); } }
+
+/* ink-in: each band of a new audit's results, 0.25 s apart (--as-delay). */
+#the-assayer-console .as-ink { animation: assayer-ink 0.55s ease-out var(--as-delay, 0s) both; }
+/* seal: the stamp on a new run lands once its panel has inked in. */
+#the-assayer-console .sm-run .as-stamp.as-seal { animation: assayer-seal 0.45s cubic-bezier(.3, .05, .3, 1) var(--as-delay, 0s) both; }
+/* drain: Revert empties the stamp, and it stays empty until the console draws again. */
+#the-assayer-console .sm-run .as-stamp.as-drain,
+#the-assayer-console .sm-run .as-stamp.as-drained { transform: scale(0) rotate(-8deg); }
+#the-assayer-console .sm-run .as-stamp.as-drain { animation: assayer-drain 0.4s cubic-bezier(.25, .8, .3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  #the-assayer-console .as-ink,
+  #the-assayer-console .sm-run .as-stamp.as-seal,
+  #the-assayer-console .sm-run .as-stamp.as-drain { animation: none !important; }
+}
+
+/* ---------- Monster check card (one NPC, from its sheet) ----------
+   Scoped to .assayer-check so nothing reaches another window. Look A: spells and
+   DC on top, features below, one Fix and one Take back in the foot. */
+.application.assayer-check {
+  --ac-fix: #ee9b3a;
+  --ac-needs: #e3664e;
+  --ac-ok: #93bd8d;
+  --ac-rule: rgba(127, 110, 85, 0.35);
+}
+/* 0.12.0: Foundry's light theme. The card's words sit on Foundry's own paper there, so its tag colours go a shade darker
+   to stay readable. A window themed dark inside a light page keeps the bright ones. */
+.theme-light .application.assayer-check,
+.application.assayer-check.theme-light {
+  --ac-fix: #a8590f;
+  --ac-needs: #b03a26;
+  --ac-ok: #4d7a47;
+}
+.application.assayer-check.theme-dark {
+  --ac-fix: #ee9b3a;
+  --ac-needs: #e3664e;
+  --ac-ok: #93bd8d;
+}
+.assayer-check .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+.assayer-check .assayer-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.assayer-check .ac-head {
+  margin: 4px 0 0;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.assayer-check .ac-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.assayer-check .ac-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(127, 110, 85, 0.12);
+  font-size: 13px;
+}
+.assayer-check .ac-line input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.assayer-check .ac-box {
+  flex: none;
+  width: 13px;
+}
+.assayer-check .ac-name {
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.assayer-check .ac-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+.assayer-check .ac-tag {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--ac-rule);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.assayer-check .ac-fix .ac-tag { color: var(--ac-fix); border-color: var(--ac-fix); }
+.assayer-check .ac-needs .ac-tag { color: var(--ac-needs); border-color: var(--ac-needs); }
+.assayer-check .ac-ok .ac-text,
+.assayer-check .ac-note {
+  color: var(--color-text-secondary);
+}
+.assayer-check .ac-note {
+  margin: 0;
+  font-size: 12px;
+}
+.assayer-check .ac-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ac-rule);
+}
+.assayer-check .ac-foot button {
+  flex: none;
+  width: auto;
+}
+/* The foot's buttons (0.12.1): quiet outlines, the kit's house look, on Foundry's dark window, its light one or a skin's
+   parchment. No fill: each takes the window's own ink, so it reads wherever it sits. Fix is the main thing to do, so
+   its edge and words are in the card's fix colour; Take back has a plain edge. A button that cannot be pressed now,
+   either one, has a dashed edge and faded ink. Each sets --button-text-color too, which a skin may colour buttons by. */
+.application.assayer-check .ac-foot button {
+  min-height: 30px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  --button-text-color: currentColor;
+  font-weight: 600;
+  opacity: 1;
+  cursor: pointer;
+}
+.application.assayer-check .ac-foot button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: currentColor;
+}
+.application.assayer-check .ac-foot button.ac-fix {
+  border-color: var(--ac-fix);
+  color: var(--ac-fix);
+  --button-text-color: var(--ac-fix);
+}
+.application.assayer-check .ac-foot button.ac-fix:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ac-fix) 16%, transparent);
+  border-color: var(--ac-fix);
+}
+.application.assayer-check .ac-foot button:focus-visible {
+  outline: 2px solid var(--ac-fix);
+  outline-offset: 2px;
+}
+.application.assayer-check .ac-foot button:disabled,
+.application.assayer-check .ac-foot button.ac-fix:disabled {
+  border: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+  --button-text-color: currentColor;
+  font-weight: 400;
+  opacity: 0.5;
+  cursor: default;
+}
+.assayer-check .ac-spacer {
+  flex: 1;
+}
+
+/* 0.11.0 (the kit's settings trim, after Bestiary 0.54.0): a setting's one short line, and its whole explanation behind a small ? that opens under it. */
+details.as-help { display: inline; }
+details.as-help > summary { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 11px; font-style: normal; font-weight: 600; line-height: 1; list-style: none; cursor: help; opacity: 0.75; vertical-align: 1px; }
+details.as-help > summary::-webkit-details-marker { display: none; }
+details.as-help > summary:is(:hover, :focus-visible) { opacity: 1; }
+details.as-help[open] > summary { opacity: 1; }
+details.as-help > .as-help-full { display: block; margin-top: 4px; }
